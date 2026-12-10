@@ -1,15 +1,17 @@
-import type { AnyVoidFunction, CallbackAndDelay } from '@edouardmisset/type'
+import type { CallbackAndDelay } from '@edouardmisset/type'
 
 /**
  * Parameters for the debounce function.
  */
-type DebounceParameters = CallbackAndDelay & {
-  /**
-   * An optional object to store the timer ID, allowing external control or
-   * cancellation.
-   */
-  timerId?: { id: ReturnType<typeof setTimeout> | -1 }
-}
+type DebounceParameters<Arguments extends unknown[]> =
+  & CallbackAndDelay<Arguments>
+  & {
+    /**
+     * An optional object to store the timer ID, allowing external control or
+     * cancellation.
+     */
+    timerId?: { id: ReturnType<typeof setTimeout> | -1 }
+  }
 
 /**
  * Creates a debounced function that delays invoking the provided callback until
@@ -31,10 +33,12 @@ type DebounceParameters = CallbackAndDelay & {
  * // debouncedFunction() // 'Hello' will be logged after 1000ms
  * ```
  */
-export const debounce = (parameters: DebounceParameters): AnyVoidFunction => {
+export const debounce = <Arguments extends unknown[]>(
+  parameters: DebounceParameters<Arguments>,
+): (...arguments_: Arguments) => void => {
   const { callback, delay = 50, timerId = { id: -1 } } = parameters
 
-  return (...arguments_: unknown[]) => {
+  return (...arguments_: Arguments) => {
     if (timerId.id !== -1) clearTimeout(timerId.id)
 
     timerId.id = setTimeout(() => {

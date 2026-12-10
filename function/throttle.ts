@@ -1,4 +1,4 @@
-import type { AnyVoidFunction, CallbackAndDelay } from '@edouardmisset/type'
+import type { CallbackAndDelay } from '@edouardmisset/type'
 
 /**
  * Creates a throttled function that only invokes the provided callback at most
@@ -24,11 +24,13 @@ import type { AnyVoidFunction, CallbackAndDelay } from '@edouardmisset/type'
  * assert(callCount === 1)
  * ```
  */
-export const throttle = (parameters: CallbackAndDelay): AnyVoidFunction => {
+export const throttle = <Arguments extends unknown[]>(
+  parameters: CallbackAndDelay<Arguments>,
+): (...arguments_: Arguments) => void => {
   const { callback, delay = 100 } = parameters
 
   let lastCalled = 0
-  return (...arguments_) => {
+  return (...arguments_: Arguments) => {
     const now = Date.now()
     if (now - lastCalled < delay) return
 

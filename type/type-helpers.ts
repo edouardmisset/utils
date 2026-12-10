@@ -3,9 +3,10 @@
  * shorthand for `Record<string, T>`. This is a more explicit way to represent an
  * object type.
  */
-// deno-lint-ignore no-explicit-any
-export type ObjectOfType<Value = any, Key extends string | number = string> =
-  Record<Key, Value>
+export type ObjectOfType<
+  Value = unknown,
+  Key extends string | number = string,
+> = Record<Key, Value>
 
 /**
  * It represents a primitive type in TypeScript. It is a union of `string`,
@@ -43,9 +44,9 @@ export type ValueAndRange = {
 }
 
 /** A type representing a callback function with a delay. */
-export type CallbackAndDelay = {
+export type CallbackAndDelay<Arguments extends unknown[] = never[]> = {
   /** The function to be called after the delay */
-  callback: AnyVoidFunction
+  callback: (...arguments_: Arguments) => void
   /** The delay in milliseconds before invoking the callback */
   delay: number
 }
@@ -336,8 +337,7 @@ export type LooseAutoComplete<S extends string> = S | Omit<string, S>
 
 /** A type representing any function that takes any number of arguments and
  * returns void. */
-// deno-lint-ignore no-explicit-any
-export type AnyVoidFunction = (...argument: any[]) => void
+export type AnyVoidFunction = (...argument: never[]) => void
 
 /**
  * Constructs a type representing the symmetric difference between two tuple types.
