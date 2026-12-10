@@ -12,21 +12,29 @@ Deno.test('basic collection operations', () => {
   const list = new SinglyLinkedList<number>()
   list.append(2)
   list.prepend(1)
-  assertEquals([list.shift(), list.shift(), list.shift()], [1, 2, undefined])
+  assertEquals([list.shift(), list.shift(), list.shift()], [
+    { found: true, value: 1 },
+    { found: true, value: 2 },
+    { found: false },
+  ])
 
   const queue = new Queue<number>()
   queue.enqueue(1)
   queue.enqueue(2)
   assertEquals([queue.dequeue(), queue.dequeue(), queue.dequeue()], [
-    1,
-    2,
-    undefined,
+    { found: true, value: 1 },
+    { found: true, value: 2 },
+    { found: false },
   ])
 
   const stack = new Stack<number>()
   stack.push(1)
   stack.push(2)
-  assertEquals([stack.pop(), stack.pop(), stack.pop()], [2, 1, undefined])
+  assertEquals([stack.pop(), stack.pop(), stack.pop()], [
+    { found: true, value: 2 },
+    { found: true, value: 1 },
+    { found: false },
+  ])
 
   const tree = new Tree('root')
   tree.root.add('child')
@@ -41,9 +49,9 @@ Deno.test('basic collection operations', () => {
   heap.push(1)
   heap.push(2)
   assertEquals([heap.pop(), heap.pop(), heap.pop(), heap.pop()], [
-    1,
-    2,
-    3,
-    undefined,
+    { found: true, value: 1 },
+    { found: true, value: 2 },
+    { found: true, value: 3 },
+    { found: false },
   ])
 })

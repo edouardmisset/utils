@@ -53,15 +53,17 @@ export type CallbackAndDelay = {
 /** Describes the parameters for the findBy function */
 export type ByParameters<
   Object_ extends ObjectOfType<unknown> = ObjectOfType<unknown>,
-  Key extends keyof Object_ = keyof Object_,
-  ObjectValue extends Object_[Key] = Object_[Key],
+  Key extends keyof Object_ | ((object_: Object_) => unknown) = keyof Object_,
+  ObjectValue = Key extends keyof Object_ ? Object_[Key]
+    : Key extends (object_: Object_) => infer Value ? Value
+    : never,
 > = {
   /** The array to search */
-  array: Object_[]
+  array: readonly Object_[]
   /** The object's key giving the value to match or a function returning the
    * value to match
    */
-  keyOrFunction: Key | ((object_: Object_) => unknown)
+  keyOrFunction: Key
   /** The value to match */
   value: ObjectValue
 }

@@ -1,5 +1,3 @@
-import type { ObjectOfType } from '@edouardmisset/type'
-
 const collator = new Intl.Collator(undefined, {
   numeric: true, // Better handling of numbers in strings
   sensitivity: 'base', // Case-insensitive sorting
@@ -36,19 +34,29 @@ const collator = new Intl.Collator(undefined, {
  * assertEquals(sorted, [{ id: 3, value: 20 }, { id: 1, value: 10 }, { id: 2, value: 5 }])
  * ```
  */
-export function sortBy<Object_ extends ObjectOfType<string | number>>(
-  array: Object_[],
-  property: keyof Object_ | ((object_: Object_) => string | number),
+/** Values supported by sortBy's built-in ordering. */
+export type SortableValue = string | number
+/** Keys whose values can be sorted by the built-in order. */
+export type SortableKey<Object_> = {
+  [Key in keyof Object_]-?: Object_[Key] extends SortableValue ? Key : never
+}[keyof Object_]
+/** Sorts by a comparable key or selector without mutating the input. */
+export function sortBy<
+  Key extends string,
+  Object_ extends Record<Key, SortableValue>,
+>(
+  array: readonly Object_[],
+  property: Key | ((object_: Object_) => SortableValue),
   options?: { descending?: boolean },
 ): Object_[] {
   const { descending = false } = options ?? {}
   return [...array].sort((left, right) => {
     const leftValue = typeof property === 'function'
       ? property(left)
-      : left[property]
+      : left[property as Key]
     const rightValue = typeof property === 'function'
       ? property(right)
-      : right[property]
+      : right[property as Key]
     const order = descending ? -1 : 1
 
     if (typeof leftValue === 'string' && typeof rightValue === 'string') {

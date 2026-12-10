@@ -22,16 +22,16 @@ export function selectBy<
   Object_ extends ObjectOfType<unknown>,
   Key extends keyof Object_,
 >(
-  array: Object_[],
+  array: readonly Object_[],
   key: Key,
 ): Object_[Key][]
 /** Selects a computed value from each object. */
 export function selectBy<Object_ extends ObjectOfType<unknown>, Value>(
-  array: Object_[],
+  array: readonly Object_[],
   selector: (object_: Object_) => Value,
 ): Value[]
 export function selectBy<Object_ extends ObjectOfType<unknown>>(
-  array: Object_[],
+  array: readonly Object_[],
   key: keyof Object_ | ((object_: Object_) => unknown),
 ): unknown[] {
   const result: unknown[] = []

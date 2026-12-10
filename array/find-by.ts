@@ -1,4 +1,4 @@
-import type { ByParameters, ObjectOfType } from '@edouardmisset/type'
+import type { ObjectOfType } from '@edouardmisset/type'
 
 /**
  * Find the first object in an array that matches a given value.
@@ -52,15 +52,33 @@ import type { ByParameters, ObjectOfType } from '@edouardmisset/type'
 export function findBy<
   Object_ extends ObjectOfType<unknown>,
   Key extends keyof Object_,
-  Value extends Object_[Key],
 >(
-  { array, keyOrFunction, value }: ByParameters<Object_, Key, Value>,
+  params: {
+    array: readonly Object_[]
+    keyOrFunction: Key
+    value: Object_[Key]
+  },
+): Object_ | undefined
+/** Finds using a selector callback and a value of its return type. */
+export function findBy<Object_ extends ObjectOfType<unknown>, Value>(
+  params: {
+    array: readonly Object_[]
+    keyOrFunction: (object_: Object_) => Value
+    value: Value
+  },
+): Object_ | undefined
+export function findBy<Object_ extends ObjectOfType<unknown>>(
+  { array, keyOrFunction, value }: {
+    array: readonly Object_[]
+    keyOrFunction: keyof Object_ | ((object_: Object_) => unknown)
+    value: unknown
+  },
 ): Object_ | undefined {
   const isFunction = typeof keyOrFunction === 'function'
   return array.find((object_) => {
     const valueToCompare = isFunction
       ? keyOrFunction(object_)
-      : object_[keyOrFunction]
+      : object_[keyOrFunction as keyof Object_]
     return valueToCompare === value
   })
 }

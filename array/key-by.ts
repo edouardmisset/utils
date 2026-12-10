@@ -1,5 +1,3 @@
-import type { ObjectOfType } from '@edouardmisset/type'
-
 /**
  * Transforms an array of objects into an object where the keys are the values
  * of a specified key in the objects, and the values are the objects themselves.
@@ -25,8 +23,8 @@ import type { ObjectOfType } from '@edouardmisset/type'
  */
 export function keyBy<
   Object_ extends Record<string, unknown>,
-  Key extends keyof Object_ | ((object_: Object_) => unknown),
->(array: Object_[], key: Key): undefined | ObjectOfType<Object_> {
+  Key extends keyof Object_ | ((object_: Object_) => string | number | symbol),
+>(array: readonly Object_[], key: Key): undefined | Record<string, Object_> {
   if (array.length === 0) return undefined
   const entries: [string, Object_][] = []
   for (const value of array) {
@@ -37,5 +35,5 @@ export function keyBy<
       entries.push([String(keyValue), value])
     }
   }
-  return Object.fromEntries(entries) as ObjectOfType<Object_>
+  return Object.fromEntries(entries) as Record<string, Object_>
 }

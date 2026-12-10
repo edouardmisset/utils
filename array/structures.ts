@@ -4,6 +4,9 @@ interface ListNode<T> {
   next: ListNode<T> | undefined
 }
 
+/** A removal result that distinguishes an empty collection from a stored undefined value. */
+export type RemovalResult<T> = { found: false } | { found: true; value: T }
+
 /** A singly linked list supporting append, prepend, and head removal. */
 export class SinglyLinkedList<T> {
   #head: ListNode<T> | undefined
@@ -27,13 +30,13 @@ export class SinglyLinkedList<T> {
   }
 
   /** Removes and returns the first value. */
-  shift(): T | undefined {
-    if (!this.#head) return undefined
+  shift(): RemovalResult<T> {
+    if (!this.#head) return { found: false }
     const { value } = this.#head
     this.#head = this.#head.next
     if (!this.#head) this.#tail = undefined
     this.length--
-    return value
+    return { found: true, value }
   }
 }
 
@@ -45,7 +48,7 @@ export class Queue<T> {
     this.#items.append(value)
   }
   /** Removes and returns the front value. */
-  dequeue(): T | undefined {
+  dequeue(): RemovalResult<T> {
     return this.#items.shift()
   }
   /** Number of queued values. */
@@ -62,8 +65,9 @@ export class Stack<T> {
     this.#items.push(value)
   }
   /** Removes and returns the top value. */
-  pop(): T | undefined {
-    return this.#items.pop()
+  pop(): RemovalResult<T> {
+    if (!this.#items.length) return { found: false }
+    return { found: true, value: this.#items.pop() as T }
   }
   /** Number of stacked values. */
   get size(): number {
@@ -137,8 +141,8 @@ export class Heap<T> {
     this.#items[i] = value
   }
   /** Removes and returns the minimum value. */
-  pop(): T | undefined {
-    if (!this.#items.length) return undefined
+  pop(): RemovalResult<T> {
+    if (!this.#items.length) return { found: false }
     const root = this.#items[0]
     const last = this.#items.pop() as T
     if (this.#items.length) {
@@ -155,7 +159,7 @@ export class Heap<T> {
       }
       this.#items[i] = last
     }
-    return root
+    return { found: true, value: root }
   }
 }
 /** Adds a directed edge, creating missing vertices. */
