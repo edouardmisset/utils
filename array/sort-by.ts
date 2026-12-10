@@ -1,3 +1,4 @@
+import type { KeysOfType } from '@edouardmisset/type'
 import { valueBy } from './value-by.ts'
 
 const collator = new Intl.Collator(undefined, {
@@ -39,9 +40,7 @@ const collator = new Intl.Collator(undefined, {
 /** Values supported by sortBy's built-in ordering. */
 export type SortableValue = string | number
 /** Keys whose values can be sorted by the built-in order. */
-export type SortableKey<Object_> = {
-  [Key in keyof Object_]-?: Object_[Key] extends SortableValue ? Key : never
-}[keyof Object_]
+export type SortableKey<Object_> = KeysOfType<Object_, SortableValue>
 /** Sorts by a comparable key or selector without mutating the input. */
 export function sortBy<
   Key extends string,

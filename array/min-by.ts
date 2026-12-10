@@ -1,3 +1,4 @@
+import type { KeysOfType } from '@edouardmisset/type'
 import { extremeBy } from './extreme-by.ts'
 import { valueBy } from './value-by.ts'
 
@@ -30,9 +31,10 @@ import { valueBy } from './value-by.ts'
 /** Values ordered by the default minBy comparison. */
 export type MinByComparable = string | number
 /** Keys whose values can be ordered by minBy. */
-export type MinByComparableKey<Object_> = {
-  [Key in keyof Object_]-?: Object_[Key] extends MinByComparable ? Key : never
-}[keyof Object_]
+export type MinByComparableKey<Object_> = KeysOfType<
+  Object_,
+  MinByComparable
+>
 /** Empty input can be called without an element type. */
 export function minBy(array: readonly never[], key: string): undefined
 /** Returns the last object with the minimum selected value. */

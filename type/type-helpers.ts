@@ -8,6 +8,11 @@ export type ObjectOfType<
   Key extends string | number = string,
 > = Record<Key, Value>
 
+/** Selects keys whose property values extend the requested value type. */
+export type KeysOfType<Object_, Value> = {
+  [Key in keyof Object_]-?: Object_[Key] extends Value ? Key : never
+}[keyof Object_]
+
 /**
  * It represents a primitive type in TypeScript. It is a union of `string`,
  * `number`, `boolean`, `null`, and `undefined`.

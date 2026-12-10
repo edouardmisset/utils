@@ -1,3 +1,4 @@
+import type { KeysOfType } from '@edouardmisset/type'
 import { extremeBy } from './extreme-by.ts'
 import { valueBy } from './value-by.ts'
 
@@ -30,9 +31,10 @@ import { valueBy } from './value-by.ts'
 /** Values ordered by the default maxBy comparison. */
 export type MaxByComparable = string | number
 /** Keys whose values can be ordered by maxBy. */
-export type MaxByComparableKey<Object_> = {
-  [Key in keyof Object_]-?: Object_[Key] extends MaxByComparable ? Key : never
-}[keyof Object_]
+export type MaxByComparableKey<Object_> = KeysOfType<
+  Object_,
+  MaxByComparable
+>
 /** Empty input can be called without an element type. */
 export function maxBy(array: readonly never[], key: string): undefined
 /** Returns the last object with the maximum selected value. */
