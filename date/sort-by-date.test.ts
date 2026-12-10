@@ -58,8 +58,8 @@ Deno.test('sortByDate', async (t) => {
 
         // Verify that an error was logged
         assertEquals(errorLogs.length, 1)
-        assertEquals(errorLogs[0][0], 'Invalid date format detected:')
-        assertEquals(errorLogs[0][1], {
+        assertEquals(errorLogs.at(0)?.at(0), 'Invalid date format detected:')
+        assertEquals(errorLogs.at(0)?.at(1), {
           aStringDate: dateA.date,
           bStringDate: invalidDate.date,
         })
@@ -99,10 +99,13 @@ Deno.test('sortByDate', async (t) => {
 
       // Verify each error log contains the expected structure
       for (let index = 0; index < errorLogs.length; index++) {
-        assertEquals(errorLogs[index][0], 'Invalid date format detected:')
-        assertEquals(errorLogs[index][1], {
+        assertEquals(
+          errorLogs.at(index)?.at(0),
+          'Invalid date format detected:',
+        )
+        assertEquals(errorLogs.at(index)?.at(1), {
           aStringDate: dateA.date,
-          bStringDate: invalidFormats[index].date,
+          bStringDate: invalidFormats.at(index)?.date,
         })
       }
     } finally {
@@ -126,8 +129,8 @@ Deno.test('sortByDate', async (t) => {
 
       // Should log error for both invalid dates
       assertEquals(errorLogs.length, 1)
-      assertEquals(errorLogs[0][0], 'Invalid date format detected:')
-      assertEquals(errorLogs[0][1], {
+      assertEquals(errorLogs.at(0)?.at(0), 'Invalid date format detected:')
+      assertEquals(errorLogs.at(0)?.at(1), {
         aStringDate: invalidDate1.date,
         bStringDate: invalidDate2.date,
       })

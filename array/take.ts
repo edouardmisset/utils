@@ -23,6 +23,6 @@
  * assertEquals(take([1, 2, 3, 4], -2), [3, 4])
  * ```
  */
-export function take<T>(array: T[], n = 1): T[] {
+export function take<T>(array: readonly T[], n = 1): T[] {
   return n >= 0 ? array.slice(0, Math.abs(n)) : array.slice(-Math.abs(n))
 }

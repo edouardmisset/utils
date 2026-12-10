@@ -45,7 +45,7 @@ export function average(
     if (Array.isArray(value)) {
       for (let index = 0; index < value.length; index++) {
         if (!(index in value)) continue
-        total += value[index]
+        total += value[index] as number
         count++
       }
     } else {

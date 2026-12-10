@@ -25,7 +25,7 @@ import type { ObjectOfType } from '@edouardmisset/type'
  *   { id: 2, date: '2023-06-20', title: 'New' }
  * ]
  * const sorted = events.sort(sortByDate)
- * assertEquals(sorted[0].title, 'New')
+ * assertEquals(sorted.at(0)?.title ?? '', 'New')
  * ```
  *
  * @example
@@ -38,7 +38,7 @@ import type { ObjectOfType } from '@edouardmisset/type'
  *   { id: 2, date: '2023-01-15', title: 'Old' }
  * ]
  * const sorted = events.sort((a, b) => sortByDate(a, b, { descending: false }))
- * assertEquals(sorted[0].title, 'Old')
+ * assertEquals(sorted.at(0)?.title ?? '', 'Old')
  * ```
  */
 export function sortByDate<T extends ObjectOfType & { date: string }>(

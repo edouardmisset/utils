@@ -26,7 +26,7 @@ export function product(...number_: (number | number[])[]): number {
   for (const value of number_) {
     if (Array.isArray(value)) {
       for (let index = 0; index < value.length; index++) {
-        if (index in value) total *= value[index]
+        if (index in value) total *= value[index] as number
       }
     } else {
       total *= value

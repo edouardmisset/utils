@@ -38,7 +38,7 @@ Deno.test('basic collection operations', () => {
 
   const tree = new Tree('root')
   tree.root.add('child')
-  assertEquals(tree.root.children[0].value, 'child')
+  assertEquals(tree.root.children.at(0)?.value, 'child')
 
   const graph = new Graph<string>()
   graph.addEdge('a', 'b')

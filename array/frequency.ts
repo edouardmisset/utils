@@ -27,7 +27,7 @@
  * ```
  */
 export function frequency<T extends string | number>(
-  array: T[],
+  array: readonly T[],
 ): Record<T, number> {
   return array.reduce((frequencyObject, value) => {
     frequencyObject[value] = (frequencyObject[value] ?? 0) + 1

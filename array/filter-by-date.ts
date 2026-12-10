@@ -68,7 +68,7 @@ import type { ObjectOfType } from '@edouardmisset/type'
  */
 export function filterByDate<Object_ extends ObjectOfType<unknown>>(
   { array, options, keyOrFunction = 'date' }: FilterByDateParams<Object_>,
-): Result<Object_[], Error> {
+): Result<readonly Object_[], Error> {
   if (
     isDateInRangeOption(options) &&
     !isValidDate(options.startDate, options.endDate)
@@ -112,7 +112,7 @@ export type FilterOptions =
 /** Parameters for the {@link filterByDate} function. */
 export type FilterByDateParams<Object_ extends ObjectOfType<unknown>> = {
   /** The array of objects to filter. */
-  array: Object_[]
+  array: readonly Object_[]
   /** The filter options to use @see {@link FilterOptions}. */
   options: FilterOptions
   /** The object's key representing the date field or function to use to extract

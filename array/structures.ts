@@ -134,8 +134,9 @@ export class Heap<T> {
     let i = this.#items.push(value) - 1
     while (i > 0) {
       const p = (i - 1) >> 1
-      if (this.compare(this.#items[p], value) <= 0) break
-      this.#items[i] = this.#items[p]
+      const parent = this.#items[p] as T
+      if (this.compare(parent, value) <= 0) break
+      this.#items[i] = parent
       i = p
     }
     this.#items[i] = value
@@ -143,7 +144,7 @@ export class Heap<T> {
   /** Removes and returns the minimum value. */
   pop(): RemovalResult<T> {
     if (!this.#items.length) return { found: false }
-    const root = this.#items[0]
+    const root = this.#items[0] as T
     const last = this.#items.pop() as T
     if (this.#items.length) {
       let i = 0
@@ -151,10 +152,11 @@ export class Heap<T> {
         let c = 2 * i + 1
         if (
           c + 1 < this.#items.length &&
-          this.compare(this.#items[c + 1], this.#items[c]) < 0
+          this.compare(this.#items[c + 1] as T, this.#items[c] as T) < 0
         ) c++
-        if (this.compare(last, this.#items[c]) <= 0) break
-        this.#items[i] = this.#items[c]
+        const child = this.#items[c] as T
+        if (this.compare(last, child) <= 0) break
+        this.#items[i] = child
         i = c
       }
       this.#items[i] = last

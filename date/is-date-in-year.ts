@@ -15,7 +15,9 @@ export type YearOption = {
  * @returns {boolean} - True if the option is of type Year, false otherwise.
  */
 export function isYearOption(option: unknown): option is YearOption {
-  return (option as YearOption)?.year !== undefined
+  return typeof option === 'object' && option !== null &&
+    'year' in option && typeof option.year === 'number' &&
+    Number.isInteger(option.year)
 }
 
 /**

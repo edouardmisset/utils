@@ -45,7 +45,7 @@ export function collectionKeyBy<
   Object_ extends ObjectOfType<unknown>,
   Key extends keyof Object_ | ((object_: Object_) => string | number | symbol),
 >(
-  collection: Object_[] | ObjectOfType<Object_>,
+  collection: readonly Object_[] | ObjectOfType<Object_>,
   key: Key,
 ): ObjectOfType<Object_> | undefined {
   return Array.isArray(collection)

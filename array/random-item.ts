@@ -30,9 +30,9 @@ import { err, ok, type Result } from '@edouardmisset/function'
  * assert(result.error.message.includes('Array is empty'))
  * ```
  */
-export function randomItem<T>(array: T[]): Result<T, Error> {
+export function randomItem<T>(array: readonly T[]): Result<T, Error> {
   if (array.length === 0) {
     return err(new Error('Array is empty'))
   }
-  return ok(array[Math.floor(Math.random() * array.length)])
+  return ok(array[Math.floor(Math.random() * array.length)] as T)
 }
