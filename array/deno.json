@@ -5,6 +5,7 @@
     ".": "./mod.ts",
     "./collection-key-by.ts": "./collection-key-by.ts",
     "./count-by.ts": "./count-by.ts",
+    "./extreme-by.ts": "./extreme-by.ts",
     "./filter-by-date.ts": "./filter-by-date.ts",
     "./filter-by.ts": "./filter-by.ts",
     "./find-and-update.ts": "./find-and-update.ts",

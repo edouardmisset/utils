@@ -49,13 +49,9 @@ export function maxBy<Object_ extends object>(
   array: readonly Object_[],
   key: keyof Object_ | ((object_: Object_) => MaxByComparable),
 ): Object_ | undefined {
-  const value = (object_: Object_) =>
-    typeof key === 'function' ? key(object_) : object_[key]
-  return array.length === 0 ? undefined : array.reduce(
-    (
-      currentMax,
-      candidate,
-    ) => (value(currentMax) > value(candidate) ? currentMax : candidate),
-    array[0],
-  )
+  const select = typeof key === 'function'
+    ? key
+    : (object_: Object_) => object_[key] as MaxByComparable
+  return extremeBy(array, select, (current, candidate) => current > candidate)
 }
+import { extremeBy } from './extreme-by.ts'

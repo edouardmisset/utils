@@ -49,13 +49,9 @@ export function minBy<Object_ extends object>(
   array: readonly Object_[],
   key: keyof Object_ | ((object_: Object_) => MinByComparable),
 ): Object_ | undefined {
-  const value = (object_: Object_) =>
-    typeof key === 'function' ? key(object_) : object_[key]
-  return array.length === 0 ? undefined : array.reduce(
-    (
-      currentMin,
-      candidate,
-    ) => (value(currentMin) < value(candidate) ? currentMin : candidate),
-    array[0],
-  )
+  const select = typeof key === 'function'
+    ? key
+    : (object_: Object_) => object_[key] as MinByComparable
+  return extremeBy(array, select, (current, candidate) => current < candidate)
 }
+import { extremeBy } from './extreme-by.ts'

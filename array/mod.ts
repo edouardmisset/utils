@@ -36,6 +36,7 @@
 
 export * from './collection-key-by.ts'
 export * from './count-by.ts'
+export * from './extreme-by.ts'
 export * from './filter-by-date.ts'
 export * from './filter-by.ts'
 export * from './find-and-update.ts'
