@@ -38,13 +38,17 @@ const collator = new Intl.Collator(undefined, {
  */
 export function sortBy<Object_ extends ObjectOfType<string | number>>(
   array: Object_[],
-  property: keyof Object_,
+  property: keyof Object_ | ((object_: Object_) => string | number),
   options?: { descending?: boolean },
 ): Object_[] {
   const { descending = false } = options ?? {}
   return [...array].sort((left, right) => {
-    const leftValue = left[property]
-    const rightValue = right[property]
+    const leftValue = typeof property === 'function'
+      ? property(left)
+      : left[property]
+    const rightValue = typeof property === 'function'
+      ? property(right)
+      : right[property]
     const order = descending ? -1 : 1
 
     if (typeof leftValue === 'string' && typeof rightValue === 'string') {

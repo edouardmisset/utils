@@ -24,4 +24,14 @@ Deno.test('selectBy', async (t) => {
       assertEquals(result, ['John', 'Bob'])
     },
   )
+
+  await t.step('should select values with a typed selector', () => {
+    const ids: number[] = selectBy(objects, (object) => object.id)
+    assertEquals(ids, [1, 2])
+  })
+
+  await t.step('should skip missing optional properties', () => {
+    const optionalNames: { name?: string }[] = [{ name: 'John' }, {}]
+    assertEquals(selectBy(optionalNames, 'name'), ['John'])
+  })
 })

@@ -82,10 +82,10 @@
   },
   "workspace": {
     "dependencies": [
-      "jsr:@edouardmisset/array@^5.1.0",
-      "jsr:@edouardmisset/date@^5.1.0",
-      "jsr:@edouardmisset/function@^5.1.0",
-      "jsr:@edouardmisset/math@^5.1.0",
+      "jsr:@edouardmisset/array@6",
+      "jsr:@edouardmisset/date@6",
+      "jsr:@edouardmisset/function@6",
+      "jsr:@edouardmisset/math@6",
       "jsr:@edouardmisset/object@^5.1.0",
       "jsr:@edouardmisset/text@5",
       "jsr:@edouardmisset/type@5",

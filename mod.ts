@@ -2,7 +2,7 @@
  * TypeScript utilities for modern web development
  *
  * This library provides a comprehensive collection of utility functions organized into modules:
- * - **array**: Functions for working with arrays (e.g. {@link groupBy}, {@link countBy})
+ * - **array**: Functions for working with arrays (e.g. {@link countBy}, {@link maxBy})
  * - **date**: Date manipulation and conversion utilities (e.g. {@link parseDate}, {@link isValidDate})
  * - **function**: Common function utilities (e.g. {@link debounce}, {@link throttle}, {@link memoize})
  * - **math**: Mathematical calculations and validations (e.g. {@link random},
@@ -15,7 +15,7 @@
  *
  * @example
  * ```ts
- * import { groupBy } from "@edouardmisset/array";
+ * import { countBy } from "@edouardmisset/array";
  * import { assertEquals } from "@std/assert";
  *
  * const users = [
@@ -23,9 +23,8 @@
  *   { name: 'Bob', type: 'odd' },
  *   { name: 'Carol', type: 'even' }
  * ];
- * const grouped = groupBy(users, 'type');
- * assertEquals(grouped.even.length, 2);
- * assertEquals(grouped.odd, [{ name: 'Bob', type: 'odd' }]);
+ * const evenUsers = countBy(users, user => user.type === 'even');
+ * assertEquals(evenUsers, 2);
  * ```
  *
  * @example

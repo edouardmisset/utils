@@ -28,13 +28,15 @@ import type { ObjectOfType } from '@edouardmisset/type'
  */
 export function maxBy<Object_ extends ObjectOfType<unknown>>(
   array: Object_[],
-  key: keyof Object_,
+  key: keyof Object_ | ((object_: Object_) => Object_[keyof Object_]),
 ): Object_ | undefined {
+  const value = (object_: Object_) =>
+    typeof key === 'function' ? key(object_) : object_[key]
   return array.length === 0 ? undefined : array.reduce(
     (
       currentMax,
       candidate,
-    ) => (currentMax[key] > candidate[key] ? currentMax : candidate),
+    ) => (value(currentMax) > value(candidate) ? currentMax : candidate),
     array[0],
   )
 }

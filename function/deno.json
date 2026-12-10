@@ -1,12 +1,11 @@
 {
   "$schema": "https://raw.githubusercontent.com/denoland/deno/main/cli/schemas/config-file.v1.json",
   "name": "@edouardmisset/function",
-  "version": "5.1.0",
+  "version": "6.0.0",
   "exports": {
     ".": "./mod.ts",
     "./debounce.ts": "./debounce.ts",
     "./equals.ts": "./equals.ts",
-    "./get-env.ts": "./get-env.ts",
     "./is-empty.ts": "./is-empty.ts",
     "./is-function.ts": "./is-function.ts",
     "./is-valid-json.ts": "./is-valid-json.ts",

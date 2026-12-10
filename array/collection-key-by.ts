@@ -43,7 +43,7 @@ import { keyBy } from './key-by.ts'
  */
 export function collectionKeyBy<
   Object_ extends ObjectOfType<unknown>,
-  Key extends keyof Object_,
+  Key extends keyof Object_ | ((object_: Object_) => unknown),
 >(
   collection: Object_[] | ObjectOfType<Object_>,
   key: Key,
