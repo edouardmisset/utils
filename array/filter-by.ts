@@ -1,4 +1,5 @@
 import type { ObjectOfType } from '@edouardmisset/type'
+import { valueBy } from './value-by.ts'
 
 /**
  * Filter all objects in an array whose selected value strictly equals the
@@ -88,11 +89,5 @@ export function filterBy<Object_ extends ObjectOfType<unknown>>(
     value: unknown
   },
 ): Object_[] {
-  const isFunction = typeof keyOrFunction === 'function'
-  return array.filter((object_) => {
-    const valueToCompare = isFunction
-      ? keyOrFunction(object_)
-      : object_[keyOrFunction as keyof Object_]
-    return valueToCompare === value
-  })
+  return array.filter((object_) => valueBy(object_, keyOrFunction) === value)
 }

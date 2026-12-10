@@ -1,4 +1,5 @@
 import type { ObjectOfType } from '@edouardmisset/type'
+import { valueBy } from './value-by.ts'
 
 /**
  * Selects a property or computed value from each object in an array.
@@ -36,8 +37,8 @@ export function selectBy<Object_ extends ObjectOfType<unknown>>(
 ): unknown[] {
   const result: unknown[] = []
   for (const item of array) {
-    if (typeof key === 'function') result.push(key(item))
-    else if (Object.hasOwn(item, key)) result.push(item[key])
+    if (typeof key === 'function') result.push(valueBy(item, key))
+    else if (Object.hasOwn(item, key)) result.push(valueBy(item, key))
   }
   return result
 }

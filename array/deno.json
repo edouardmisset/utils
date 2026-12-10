@@ -20,7 +20,8 @@
     "./select-by.ts": "./select-by.ts",
     "./sort-by.ts": "./sort-by.ts",
     "./structures.ts": "./structures.ts",
-    "./take.ts": "./take.ts"
+    "./take.ts": "./take.ts",
+    "./value-by.ts": "./value-by.ts"
   },
   "$schema": "https://raw.githubusercontent.com/denoland/deno/main/cli/schemas/config-file.v1.json"
 }

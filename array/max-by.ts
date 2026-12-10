@@ -1,3 +1,6 @@
+import { extremeBy } from './extreme-by.ts'
+import { valueBy } from './value-by.ts'
+
 /**
  * Returns the **last**  object with the maximum value for the specified key from an array of objects.
  * If the array is empty, returns undefined.
@@ -49,9 +52,6 @@ export function maxBy<Object_ extends object>(
   array: readonly Object_[],
   key: keyof Object_ | ((object_: Object_) => MaxByComparable),
 ): Object_ | undefined {
-  const select = typeof key === 'function'
-    ? key
-    : (object_: Object_) => object_[key] as MaxByComparable
+  const select = (object_: Object_) => valueBy(object_, key) as MaxByComparable
   return extremeBy(array, select, (current, candidate) => current > candidate)
 }
-import { extremeBy } from './extreme-by.ts'

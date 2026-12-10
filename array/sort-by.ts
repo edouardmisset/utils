@@ -1,3 +1,5 @@
+import { valueBy } from './value-by.ts'
+
 const collator = new Intl.Collator(undefined, {
   numeric: true, // Better handling of numbers in strings
   sensitivity: 'base', // Case-insensitive sorting
@@ -51,12 +53,8 @@ export function sortBy<
 ): Object_[] {
   const { descending = false } = options ?? {}
   return [...array].sort((left, right) => {
-    const leftValue = typeof property === 'function'
-      ? property(left)
-      : left[property as Key]
-    const rightValue = typeof property === 'function'
-      ? property(right)
-      : right[property as Key]
+    const leftValue = valueBy(left, property) as SortableValue
+    const rightValue = valueBy(right, property) as SortableValue
     const order = descending ? -1 : 1
 
     if (typeof leftValue === 'string' && typeof rightValue === 'string') {

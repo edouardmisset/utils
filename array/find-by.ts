@@ -1,4 +1,5 @@
 import type { ObjectOfType } from '@edouardmisset/type'
+import { valueBy } from './value-by.ts'
 
 /**
  * Find the first object in an array that matches a given value.
@@ -74,11 +75,5 @@ export function findBy<Object_ extends ObjectOfType<unknown>>(
     value: unknown
   },
 ): Object_ | undefined {
-  const isFunction = typeof keyOrFunction === 'function'
-  return array.find((object_) => {
-    const valueToCompare = isFunction
-      ? keyOrFunction(object_)
-      : object_[keyOrFunction as keyof Object_]
-    return valueToCompare === value
-  })
+  return array.find((object_) => valueBy(object_, keyOrFunction) === value)
 }

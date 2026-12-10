@@ -1,3 +1,5 @@
+import { valueBy } from './value-by.ts'
+
 /**
  * Transforms an array of objects into an object where the keys are the values
  * of a specified key in the objects, and the values are the objects themselves.
@@ -28,9 +30,7 @@ export function keyBy<
   if (array.length === 0) return undefined
   const entries: [string, Object_][] = []
   for (const value of array) {
-    const keyValue = typeof key === 'function'
-      ? key(value)
-      : value[key as keyof Object_]
+    const keyValue = valueBy(value, key)
     if (keyValue !== undefined && keyValue !== null) {
       entries.push([String(keyValue), value])
     }
