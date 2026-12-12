@@ -28,21 +28,23 @@ export function levenshteinDistance(source: string, target: string): number {
 
   const distanceGrid: number[][] = []
   for (let currentIndex = 0; currentIndex <= target.length; currentIndex++) {
-    distanceGrid[currentIndex] = [currentIndex]
+    const currentRow = [currentIndex, ...new Array<number>(source.length)]
+    distanceGrid[currentIndex] = currentRow
+    const previousRow = distanceGrid[currentIndex - 1]
     for (
       let comparisonIndex = 1;
       comparisonIndex <= source.length;
       comparisonIndex++
     ) {
-      distanceGrid[currentIndex][comparisonIndex] = currentIndex === 0
+      currentRow[comparisonIndex] = currentIndex === 0
         ? comparisonIndex
         : Math.min(
-          distanceGrid[currentIndex - 1][comparisonIndex] + 1,
-          distanceGrid[currentIndex][comparisonIndex - 1] + 1,
-          distanceGrid[currentIndex - 1][comparisonIndex - 1] +
+          (previousRow?.[comparisonIndex] ?? 0) + 1,
+          (currentRow[comparisonIndex - 1] ?? 0) + 1,
+          (previousRow?.[comparisonIndex - 1] ?? 0) +
             (source[comparisonIndex - 1] === target[currentIndex - 1] ? 0 : 1),
         )
     }
   }
-  return distanceGrid[target.length][source.length]
+  return distanceGrid[target.length]?.[source.length] ?? 0
 }

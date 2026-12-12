@@ -26,19 +26,31 @@ const DATE_FORMAT_PATTERNS = {
     pattern: new RegExp(
       `^(${YEAR_PATTERN})-(${MONTH_PATTERN})-(${DAY_PATTERN})$`,
     ),
-    map: ([, year, month, day]) => ({ year, month, day }),
+    map: ([, year, month, day]) => ({
+      year: year as string,
+      month: month as string,
+      day: day as string,
+    }),
   },
   'MM-DD-YYYY': {
     pattern: new RegExp(
       `^(${MONTH_PATTERN})-(${DAY_PATTERN})-(${YEAR_PATTERN})$`,
     ),
-    map: ([, month, day, year]) => ({ year, month, day }),
+    map: ([, month, day, year]) => ({
+      year: year as string,
+      month: month as string,
+      day: day as string,
+    }),
   },
   'DD-MM-YYYY': {
     pattern: new RegExp(
       `^(${DAY_PATTERN})-(${MONTH_PATTERN})-(${YEAR_PATTERN})$`,
     ),
-    map: ([, day, month, year]) => ({ year, month, day }),
+    map: ([, day, month, year]) => ({
+      year: year as string,
+      month: month as string,
+      day: day as string,
+    }),
   },
 } as const satisfies Record<
   DateFormat,

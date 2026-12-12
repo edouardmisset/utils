@@ -17,6 +17,10 @@ Deno.test('collectionKeyBy', async (t) => {
       }]
       const key = 'id'
       assertEquals(collectionKeyBy(collection, key), userCollection)
+      assertEquals(
+        collectionKeyBy(collection, (user) => user.id),
+        userCollection,
+      )
     },
   )
 

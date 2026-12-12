@@ -1,4 +1,5 @@
-import type { ByParameters, ObjectOfType } from '@edouardmisset/type'
+import type { ObjectOfType } from '@edouardmisset/type'
+import { valueBy } from './value-by.ts'
 
 /**
  * Filter all objects in an array whose selected value strictly equals the
@@ -66,15 +67,27 @@ import type { ByParameters, ObjectOfType } from '@edouardmisset/type'
 export function filterBy<
   Object_ extends ObjectOfType<unknown>,
   Key extends keyof Object_,
-  Value extends Object_[Key],
 >(
-  { array, keyOrFunction, value }: ByParameters<Object_, Key, Value>,
+  params: {
+    array: readonly Object_[]
+    keyOrFunction: Key
+    value: Object_[Key]
+  },
+): Object_[]
+/** Filters using a selector callback and a value of its return type. */
+export function filterBy<Object_ extends ObjectOfType<unknown>, Value>(
+  params: {
+    array: readonly Object_[]
+    keyOrFunction: (object_: Object_) => Value
+    value: Value
+  },
+): Object_[]
+export function filterBy<Object_ extends ObjectOfType<unknown>>(
+  { array, keyOrFunction, value }: {
+    array: readonly Object_[]
+    keyOrFunction: keyof Object_ | ((object_: Object_) => unknown)
+    value: unknown
+  },
 ): Object_[] {
-  const isFunction = typeof keyOrFunction === 'function'
-  return array.filter((object_) => {
-    const valueToCompare = isFunction
-      ? keyOrFunction(object_)
-      : object_[keyOrFunction]
-    return valueToCompare === value
-  })
+  return array.filter((object_) => valueBy(object_, keyOrFunction) === value)
 }

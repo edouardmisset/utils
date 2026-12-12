@@ -29,6 +29,14 @@ Deno.test('sortBy', async (t) => {
     },
   )
 
+  await t.step('should sort objects by a selector', () => {
+    const result = sortBy(objectList, (object) => -object.value)
+    assertEquals(result, [{ id: 3, value: 20 }, { id: 1, value: 10 }, {
+      id: 2,
+      value: 5,
+    }])
+  })
+
   await t.step('should sort objects by a string key in ascending order', () => {
     const result = sortBy(
       [{ id: 1, name: 'John' }, { id: 2, name: 'Jane' }, {

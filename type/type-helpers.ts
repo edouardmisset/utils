@@ -3,9 +3,15 @@
  * shorthand for `Record<string, T>`. This is a more explicit way to represent an
  * object type.
  */
-// deno-lint-ignore no-explicit-any
-export type ObjectOfType<Value = any, Key extends string | number = string> =
-  Record<Key, Value>
+export type ObjectOfType<
+  Value = unknown,
+  Key extends string | number = string,
+> = Record<Key, Value>
+
+/** Selects keys whose property values extend the requested value type. */
+export type KeysOfType<Object_, Value> = {
+  [Key in keyof Object_]-?: Object_[Key] extends Value ? Key : never
+}[keyof Object_]
 
 /**
  * It represents a primitive type in TypeScript. It is a union of `string`,
@@ -43,9 +49,9 @@ export type ValueAndRange = {
 }
 
 /** A type representing a callback function with a delay. */
-export type CallbackAndDelay = {
+export type CallbackAndDelay<Arguments extends unknown[] = never[]> = {
   /** The function to be called after the delay */
-  callback: AnyVoidFunction
+  callback: (...arguments_: Arguments) => void
   /** The delay in milliseconds before invoking the callback */
   delay: number
 }
@@ -53,15 +59,17 @@ export type CallbackAndDelay = {
 /** Describes the parameters for the findBy function */
 export type ByParameters<
   Object_ extends ObjectOfType<unknown> = ObjectOfType<unknown>,
-  Key extends keyof Object_ = keyof Object_,
-  ObjectValue extends Object_[Key] = Object_[Key],
+  Key extends keyof Object_ | ((object_: Object_) => unknown) = keyof Object_,
+  ObjectValue = Key extends keyof Object_ ? Object_[Key]
+    : Key extends (object_: Object_) => infer Value ? Value
+    : never,
 > = {
   /** The array to search */
-  array: Object_[]
+  array: readonly Object_[]
   /** The object's key giving the value to match or a function returning the
    * value to match
    */
-  keyOrFunction: Key | ((object_: Object_) => unknown)
+  keyOrFunction: Key
   /** The value to match */
   value: ObjectValue
 }
@@ -334,8 +342,7 @@ export type LooseAutoComplete<S extends string> = S | Omit<string, S>
 
 /** A type representing any function that takes any number of arguments and
  * returns void. */
-// deno-lint-ignore no-explicit-any
-export type AnyVoidFunction = (...argument: any[]) => void
+export type AnyVoidFunction = (...argument: never[]) => void
 
 /**
  * Constructs a type representing the symmetric difference between two tuple types.

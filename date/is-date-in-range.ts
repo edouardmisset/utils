@@ -16,8 +16,9 @@ export type StartAndEndDate = {
 export function isDateInRangeOption(
   option: unknown,
 ): option is StartAndEndDate {
-  return (option as StartAndEndDate)?.startDate !== undefined &&
-    (option as StartAndEndDate)?.endDate !== undefined
+  if (typeof option !== 'object' || option === null) return false
+  const { startDate, endDate } = option as Record<string, unknown>
+  return startDate instanceof Date && endDate instanceof Date
 }
 
 /**

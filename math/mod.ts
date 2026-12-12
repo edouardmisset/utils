@@ -3,18 +3,14 @@
  * validation.
  * Includes arithmetic operations, averages, products, and mathematical
  * validations.
- * E.g. {@link sum}, {@link average}, {@link range}, {@link random}
+ * E.g. {@link average}, {@link range}, {@link random}
  *
  * @example
  * ```ts
- * import { sum, average, product, divmod } from "@edouardmisset/math";
+ * import { average, product, divmod } from "@edouardmisset/math";
  * import { assertEquals } from "@std/assert";
  *
  * const numbers = [1, 2, 3, 4, 5];
- *
- * //  sum function
- * const totalResult = sum(numbers);
- * assertEquals(totalResult, 15);
  *
  * //  average function
  * const avgResult = average(numbers);
@@ -51,6 +47,5 @@ export * from './range.ts'
 export * from './round-to-precision.ts'
 export * from './scale.ts'
 export * from './standard-deviation.ts'
-export * from './sum.ts'
 export * from './to-fixed-without-zero.ts'
 export * from './valid-number-with-fallback.ts'

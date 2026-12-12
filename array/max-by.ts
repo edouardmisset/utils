@@ -1,4 +1,6 @@
-import type { ObjectOfType } from '@edouardmisset/type'
+import type { KeysOfType } from '@edouardmisset/type'
+import { extremeBy } from './extreme-by.ts'
+import { valueBy } from './value-by.ts'
 
 /**
  * Returns the **last**  object with the maximum value for the specified key from an array of objects.
@@ -26,15 +28,32 @@ import type { ObjectOfType } from '@edouardmisset/type'
  * assertEquals(maxBy([], key), undefined)
  * ```
  */
-export function maxBy<Object_ extends ObjectOfType<unknown>>(
-  array: Object_[],
-  key: keyof Object_,
+/** Values ordered by the default maxBy comparison. */
+export type MaxByComparable = string | number
+/** Keys whose values can be ordered by maxBy. */
+export type MaxByComparableKey<Object_> = KeysOfType<
+  Object_,
+  MaxByComparable
+>
+/** Empty input can be called without an element type. */
+export function maxBy(array: readonly never[], key: string): undefined
+/** Returns the last object with the maximum selected value. */
+export function maxBy<
+  Object_ extends object,
+  Key extends MaxByComparableKey<Object_>,
+>(
+  array: readonly Object_[],
+  key: Key,
+): Object_ | undefined
+/** Returns the last object with the maximum callback result. */
+export function maxBy<Object_ extends object>(
+  array: readonly Object_[],
+  key: (object_: Object_) => MaxByComparable,
+): Object_ | undefined
+export function maxBy<Object_ extends object>(
+  array: readonly Object_[],
+  key: keyof Object_ | ((object_: Object_) => MaxByComparable),
 ): Object_ | undefined {
-  return array.length === 0 ? undefined : array.reduce(
-    (
-      currentMax,
-      candidate,
-    ) => (currentMax[key] > candidate[key] ? currentMax : candidate),
-    array[0],
-  )
+  const select = (object_: Object_) => valueBy(object_, key) as MaxByComparable
+  return extremeBy(array, select, (current, candidate) => current > candidate)
 }

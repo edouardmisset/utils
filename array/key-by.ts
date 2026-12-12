@@ -1,4 +1,4 @@
-import type { ObjectOfType } from '@edouardmisset/type'
+import { valueBy } from './value-by.ts'
 
 /**
  * Transforms an array of objects into an object where the keys are the values
@@ -25,14 +25,15 @@ import type { ObjectOfType } from '@edouardmisset/type'
  */
 export function keyBy<
   Object_ extends Record<string, unknown>,
-  Key extends keyof Object_,
->(array: Object_[], key: Key): undefined | ObjectOfType<Object_> {
+  Key extends keyof Object_ | ((object_: Object_) => string | number | symbol),
+>(array: readonly Object_[], key: Key): undefined | Record<string, Object_> {
   if (array.length === 0) return undefined
   const entries: [string, Object_][] = []
   for (const value of array) {
-    if (value[key] !== undefined && value[key] !== null) {
-      entries.push([String(value[key]), value])
+    const keyValue = valueBy(value, key)
+    if (keyValue !== undefined && keyValue !== null) {
+      entries.push([String(keyValue), value])
     }
   }
-  return Object.fromEntries(entries) as ObjectOfType<Object_>
+  return Object.fromEntries(entries) as Record<string, Object_>
 }

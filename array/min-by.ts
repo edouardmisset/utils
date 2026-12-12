@@ -1,4 +1,6 @@
-import type { ObjectOfType } from '@edouardmisset/type'
+import type { KeysOfType } from '@edouardmisset/type'
+import { extremeBy } from './extreme-by.ts'
+import { valueBy } from './value-by.ts'
 
 /**
  * Returns the **last** object with the minimum value for the specified key from an array of objects.
@@ -26,15 +28,32 @@ import type { ObjectOfType } from '@edouardmisset/type'
  * assertEquals(minBy([], 'value'), undefined)
  * ```
  */
-export function minBy<Object_ extends ObjectOfType<unknown>>(
-  array: Object_[],
-  key: keyof Object_,
+/** Values ordered by the default minBy comparison. */
+export type MinByComparable = string | number
+/** Keys whose values can be ordered by minBy. */
+export type MinByComparableKey<Object_> = KeysOfType<
+  Object_,
+  MinByComparable
+>
+/** Empty input can be called without an element type. */
+export function minBy(array: readonly never[], key: string): undefined
+/** Returns the last object with the minimum selected value. */
+export function minBy<
+  Object_ extends object,
+  Key extends MinByComparableKey<Object_>,
+>(
+  array: readonly Object_[],
+  key: Key,
+): Object_ | undefined
+/** Returns the last object with the minimum callback result. */
+export function minBy<Object_ extends object>(
+  array: readonly Object_[],
+  key: (object_: Object_) => MinByComparable,
+): Object_ | undefined
+export function minBy<Object_ extends object>(
+  array: readonly Object_[],
+  key: keyof Object_ | ((object_: Object_) => MinByComparable),
 ): Object_ | undefined {
-  return array.length === 0 ? undefined : array.reduce(
-    (
-      currentMin,
-      candidate,
-    ) => (currentMin[key] < candidate[key] ? currentMin : candidate),
-    array[0],
-  )
+  const select = (object_: Object_) => valueBy(object_, key) as MinByComparable
+  return extremeBy(array, select, (current, candidate) => current < candidate)
 }

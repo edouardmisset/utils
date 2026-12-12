@@ -61,8 +61,7 @@ Deno.test('filterBy', async (t) => {
   await t.step('empty input array yields empty result', () => {
     const result = filterBy<
       typeof array[number],
-      'category',
-      string
+      'category'
     >({
       array: [],
       keyOrFunction: 'category',

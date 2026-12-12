@@ -1,9 +1,9 @@
 {
-  "$schema": "https://raw.githubusercontent.com/denoland/deno/main/cli/schemas/config-file.v1.json",
   "name": "@edouardmisset/type",
   "version": "5.0.0",
   "exports": {
     ".": "./mod.ts",
     "./type-helpers.ts": "./type-helpers.ts"
-  }
+  },
+  "$schema": "https://raw.githubusercontent.com/denoland/deno/main/cli/schemas/config-file.v1.json"
 }

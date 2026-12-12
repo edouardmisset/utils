@@ -57,14 +57,14 @@ async function collectExports(): Promise<Set<string>> {
     let matches: RegExpExecArray | null
     while ((matches = exportRegex.exec(content))) {
       if (!matches[2]) {
-        exports.add(matches[1])
+        if (matches[1]) exports.add(matches[1])
         continue
       }
 
       const names = matches[2].split(',').map((s) => s.trim()).filter(Boolean)
       for (const name of names) {
         const parts = name.split(/\s+as\s+/i)
-        exports.add((parts[1] ?? parts[0]).trim())
+        exports.add((parts[1] ?? parts[0] ?? '').trim())
       }
     }
   }
@@ -96,7 +96,7 @@ function extractJsDocLinks(content: string): string[] {
   const linkRegex = /{@link\s+([^}\s]+)(?:\s+[^}]*)?}/g
   let m: RegExpExecArray | null
   while ((m = linkRegex.exec(block))) {
-    let target = m[1].trim()
+    let target = m[1]?.trim() ?? ''
     // If contains # pick part after
     if (target.includes('#')) target = target.split('#').pop() as string
     // Strip module path qualifiers like module:, jsr:, file paths, ./, ../

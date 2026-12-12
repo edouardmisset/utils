@@ -23,8 +23,9 @@
  * assertEquals(memoizedFactorial(5), 120) // cached
  * ```
  */
-// deno-lint-ignore no-explicit-any
-export function memoize<Function_ extends (...arguments_: any[]) => any>(
+export function memoize<
+  Function_ extends (...arguments_: never[]) => unknown,
+>(
   function_: Function_,
 ): Function_ & { clearCache: () => void } {
   const cache = new Map<string, ReturnType<Function_>>()
@@ -35,7 +36,7 @@ export function memoize<Function_ extends (...arguments_: any[]) => any>(
       : JSON.stringify(arguments_)
 
     if (!cache.has(key)) {
-      cache.set(key, function_(...arguments_))
+      cache.set(key, function_(...arguments_) as ReturnType<Function_>)
     }
     return cache.get(key)
   }) as Function_ & { clearCache: () => void }

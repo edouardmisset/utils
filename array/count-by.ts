@@ -32,7 +32,7 @@
  * ```
  */
 export function countBy<T>(
-  array: T[],
+  array: readonly T[],
   checkFunction: (argument: T) => boolean,
 ): number {
   return array.reduce(
